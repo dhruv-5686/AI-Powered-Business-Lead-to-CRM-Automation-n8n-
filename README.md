@@ -3,11 +3,11 @@ An end-to-end business process automation that captures a new sales lead, classi
 
 🎥 Demo : https://youtu.be/DfQWAq24VAg?si=iLmvXnnbC6l56Vl8
 
-## ⚙️ What This Workflow Does
+##  What This Workflow Does
 
 1. **Lead Intake** — A prospect fills out a Google Form with their name, email, business type, business name, budget, timeline, and a short description of their need.
 2. **Data Cleaning** — An Edit Fields node normalizes and renames raw form field names into clean, usable keys.
-3. **AI Classification** — A Google Gemini-powered AI Agent reads the budget, timeline, and description together to classify the lead as **Hot 🔥** or **Cold ❄️**, and drafts a personalized follow-up email.
+3. **AI Classification** — A Google Gemini-powered AI Agent reads the budget, timeline, and description together to classify the lead as **Hot** or **Cold**, and drafts a personalized follow-up email.
 4. **Safe Parsing** — A Code node parses the AI's JSON response safely, with a fallback in case of malformed output.
 5. **CRM Logging** — The lead is automatically created as a **Contact** in HubSpot, and a linked **Deal** is created in the sales pipeline.
 6. **Instant Notification** — A Telegram message alerts the team the moment a new lead comes in, including its classification and reasoning.
@@ -17,7 +17,7 @@ An end-to-end business process automation that captures a new sales lead, classi
 
 ---
 
-## 🧱 Architecture
+##  Architecture
 
 ```
 Google Form (Trigger)
@@ -55,7 +55,7 @@ immediate)  nurture email)
 
 ---
 
-## 🛠️ Tech Stack (100% Free Tier)
+##  Tech Stack (100% Free Tier)
 
 | Layer | Tool | Notes |
 |---|---|---|
@@ -68,13 +68,13 @@ immediate)  nurture email)
 
 ---
 
-## 🧠 Why AI Classification Instead of Simple Rules?
+##  Why AI Classification Instead of Simple Rules?
 
 Rather than a rigid if/else on budget or timeline alone, the AI Agent weighs **three signals together** — budget, timeline, and the free-text description — and explains its reasoning for every lead. This mirrors how a real sales rep triages incoming leads, and produces a `reason` field for every classification, making the system's decisions auditable rather than a black box.
 
 ---
 
-## 📋 Sample AI Output
+##  Sample AI Output
 
 ```json
 {
@@ -87,7 +87,7 @@ Rather than a rigid if/else on budget or timeline alone, the AI Agent weighs **t
 
 ---
 
-## 🚧 Planned Enhancements
+##  Planned Enhancements
 
 - **Error handling layer** — a dedicated error-trigger workflow that logs any node failure to a Google Sheet and sends an instant Telegram alert, with retry-on-fail enabled on all API-calling nodes. *(Coming soon — not yet implemented in this version.)*
 - Custom HubSpot deal stages mapped directly to hot/cold classification.
@@ -95,7 +95,7 @@ Rather than a rigid if/else on budget or timeline alone, the AI Agent weighs **t
 
 ---
 
-## 📌 Key Takeaways / Skills Demonstrated
+##  Key Takeaways / Skills Demonstrated
 
 - Multi-system API orchestration (Forms → AI → CRM → Messaging → Email)
 - Prompting an LLM for structured, parseable JSON output
@@ -105,6 +105,6 @@ Rather than a rigid if/else on budget or timeline alone, the AI Agent weighs **t
 
 ---
 
-## 🙋 About This Project
+##  About This Project
 
 Built as a portfolio project to demonstrate practical automation/workflow engineering skills using n8n — showing that production-style business automation doesn't require paid infrastructure to build or demo.
